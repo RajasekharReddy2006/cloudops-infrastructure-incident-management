@@ -335,22 +335,14 @@ Only record activities actually performed and code suggestions that were reviewe
 
 ## Screenshots & Demo
 
-Add genuine screenshots of your running application under:
+![Uploading Screenshot 2026-12-31 162208.png…]()
+![Uploading Screenshot 2026-12-31 162233.png…]()
+![Uploading Screenshot 2026-12-31 162246.png…]()
+![Uploading Screenshot 2026-12-31 162303.png…]()
+![Uploading Screenshot 2026-12-31 162324.png…]()
+![Uploading Screenshot 2026-12-31 162349.png…]()
+![Uploading Screenshot 2026-12-31 162417.png…]()
 
-```text
-docs/screenshots/
-```
-
-Suggested screenshots:
-
-- Login and registration
-- Dashboard
-- Service management
-- Monitoring and alerts
-- Incident management
-- Deployment history
-
-Add a demo recording link here after recording and verifying it.
 
 ## Author
 
