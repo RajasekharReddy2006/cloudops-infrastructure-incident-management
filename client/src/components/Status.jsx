@@ -1,0 +1,1 @@
+export default function Status({ value }) { const key = value === 'Operational' || value === 'Successful' || value === 'Resolved' ? 'green' : value === 'Down' || value === 'Critical' || value === 'Failed' ? 'red' : value === 'Degraded' || value === 'High' || value === 'Open' ? 'yellow' : 'blue'; return <span className={`pill ${key}`}><span className="dot"/>{value}</span>; }

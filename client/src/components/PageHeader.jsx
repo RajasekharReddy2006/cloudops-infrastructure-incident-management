@@ -1,0 +1,1 @@
+export default function PageHeader({ eyebrow='CLOUDOPS CONTROL CENTER', title, subtitle, action }) { return <div className="topbar"><div><div className="eyebrow">{eyebrow}</div><h1 className="page-title">{title}</h1>{subtitle&&<div className="muted small" style={{marginTop:6}}>{subtitle}</div>}</div>{action}</div>; }

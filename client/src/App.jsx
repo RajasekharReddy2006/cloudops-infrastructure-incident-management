@@ -1,0 +1,4 @@
+import { Navigate,Route,Routes } from 'react-router-dom';
+import Layout from './components/Layout';import Login from './pages/Login';import Dashboard from './pages/Dashboard';import Services from './pages/Services';import Incidents from './pages/Incidents';import Deployments from './pages/Deployments';import Monitoring from './pages/Monitoring';
+function Protected({children}){return localStorage.getItem('cloudops_token')?children:<Navigate to="/login" replace/>;}
+export default function App(){return <Routes><Route path="/login" element={<Login/>}/><Route path="/register" element={<Login register/>}/><Route element={<Protected><Layout/></Protected>}><Route path="/" element={<Dashboard/>}/><Route path="/services" element={<Services/>}/><Route path="/incidents" element={<Incidents/>}/><Route path="/deployments" element={<Deployments/>}/><Route path="/monitoring" element={<Monitoring/>}/></Route><Route path="*" element={<Navigate to="/" replace/>}/></Routes>;}
