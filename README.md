@@ -1,94 +1,130 @@
 # CloudOps – Cloud Infrastructure & Incident Management Platform
 
-CloudOps is a MERN-stack assessment project that gives an IT team one place to register services, inspect demo infrastructure metrics, record incidents, assign incident owners, track deployments, review activity logs and acknowledge alerts.
+CloudOps is a MERN-stack application designed to help IT teams manage infrastructure services, monitor simulated resource metrics, track incidents, record deployments, review activity logs, and acknowledge alerts through a centralized dashboard.
 
-> **Important scope note:** CPU, memory, uptime and service-health values are simulated for demonstration. This version does not connect to AWS, Azure, GCP, Prometheus or real servers. The project demonstrates the application workflow and provides a foundation for a future monitoring-agent/provider integration.
+> **Project scope:** CPU, memory, uptime, and service-health metrics are simulated for demonstration purposes. This version does not connect to AWS, Azure, GCP, Prometheus, or real infrastructure servers.
 
 ## Features
 
-### Authentication and roles
-- Register and log in with JWT authentication.
-- Passwords are hashed with bcrypt.
-- The first account in an empty database receives the `admin` role; later accounts receive `developer`.
-- Admin-only service deletion; authenticated users can work with the other demo workflows.
+### 1. Authentication & Role Management
+- User registration and login using JWT authentication.
+- Password hashing with bcrypt.
+- Role-based access control.
+- First registered account receives the Admin role in an empty database.
+- Subsequent accounts receive the Developer role.
+- Admin-only service deletion.
 
-### Service management and monitoring
-- Create and list services with environment and optional health endpoint.
-- View CPU, memory, uptime and service status.
-- Refresh simulated metrics automatically with bounded random changes.
-- Manually adjust demo CPU, memory, uptime and status to reproduce a monitoring scenario.
-- Generate alerts when a service is down or CPU/memory reaches the critical threshold (90%).
+### 2. Service Management & Monitoring
+- Register and manage infrastructure services.
+- Configure environments: Production, Staging, and Development.
+- Optional health-check endpoints.
+- Monitor CPU usage, memory usage, uptime, and service status.
+- Automatically refresh simulated metrics.
+- Manually adjust metrics to reproduce monitoring scenarios.
+- Generate alerts when services go down or CPU/memory reaches 90%.
 
-### Incident management
-- Create incidents with title, description, severity and related service.
-- Assign an incident to a team member.
-- Move incidents through `Open`, `Investigating` and `Resolved` states.
-- Record incident changes in the activity log.
+### 3. Incident Management
+- Create and manage incidents.
+- Set incident severity and descriptions.
+- Link incidents to services.
+- Assign incidents to team members.
+- Track incident lifecycle:
+  - Open
+  - Investigating
+  - Resolved
+- Record incident activities in the activity log.
 
-### Deployments, alerts and logs
-- Record release version, environment, result and release notes.
-- View generated alerts and acknowledge them.
-- Search the activity log for service, incident, deployment and monitoring events.
-- View dashboard counts and recent activity.
+### 4. Deployment Management
+- Record deployment versions.
+- Select deployment environments.
+- Track deployment results: Successful, Failed, or In Progress.
+- Add release notes.
+- Review deployment history.
 
-## Technology stack
+### 5. Alerts, Logs & Dashboard
+- View generated infrastructure alerts.
+- Acknowledge alerts.
+- Search application activity logs.
+- View dashboard statistics and recent activities.
 
-- **Frontend:** React 18, Vite, React Router, Axios, Recharts, Lucide React, CSS
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB and Mongoose
-- **Security:** JWT, bcryptjs, Helmet, CORS, express-rate-limit
-- **Testing:** Node.js test runner and Supertest
-- **Local database option:** Docker Compose
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, Vite, React Router |
+| UI & Charts | CSS, Recharts, Lucide React |
+| API Communication | Axios |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcryptjs |
+| Security | Helmet, CORS, express-rate-limit |
+| Testing | Node.js Test Runner, Supertest |
+| Local Database | Docker Compose |
 
 ## Architecture
 
 ```text
-Browser
-  React + Vite
-  Pages: Dashboard, Services, Incidents, Deployments, Monitoring
-        |
-        | Axios JSON requests + Bearer JWT
-        v
-Node.js + Express REST API
-  routes       map URLs to controllers
-  middleware   authenticate users, authorize admin actions, handle errors
-  controllers  validate input and implement business workflows
-  models       define MongoDB collections with Mongoose
-        |
-        v
-MongoDB
-  users | services | incidents | deployments | alerts | activitylogs
+                 USER / BROWSER
+                       |
+                       v
+              React + Vite Frontend
+                       |
+                 Axios + JWT
+                       |
+                       v
+              Express REST API
+                       |
+          +------------+------------+
+          |            |            |
+          v            v            v
+       Routes     Middleware   Controllers
+          |            |            |
+          +------------+------------+
+                       |
+                       v
+                 Mongoose ODM
+                       |
+                       v
+                    MongoDB
+                       |
+          +------------+------------+
+          |            |            |
+        Users       Services     Incidents
+      Deployments    Alerts     Activity Logs
 ```
 
-## Project structure
+## Project Structure
 
 ```text
 cloudops/
 ├── client/
 │   ├── src/
-│   │   ├── components/       # Layout, modal, page header, status badge
-│   │   ├── lib/              # Axios API client
-│   │   ├── pages/            # Login, dashboard, services, incidents, deployments, monitoring
+│   │   ├── components/
+│   │   ├── lib/
+│   │   ├── pages/
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── .env.example
 │   └── package.json
+│
 ├── server/
 │   ├── src/
-│   │   ├── config/           # MongoDB connection
-│   │   ├── controllers/      # Authentication and application logic
-│   │   ├── middleware/       # JWT protection and error handling
-│   │   ├── models/           # Mongoose schemas
-│   │   ├── routes/           # REST API routes
-│   │   ├── utils/            # Activity logging helper
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── utils/
 │   │   ├── app.js
 │   │   └── index.js
 │   ├── .env.example
 │   ├── Dockerfile
 │   └── package.json
+│
 ├── docs/
 │   ├── CODE0_WORKLOG_TEMPLATE.md
 │   └── TESTING.md
+│
 ├── docker-compose.yml
 └── README.md
 ```
@@ -97,33 +133,49 @@ cloudops/
 
 - Node.js 20 LTS or newer
 - npm
-- MongoDB 7 locally or a MongoDB Atlas database
-- VS Code
+- MongoDB 7 locally or MongoDB Atlas
+- Visual Studio Code
+- Git
 
-## Run locally on Windows or macOS/Linux
+## Installation & Setup
 
-### 1. Extract and open the project
+### Step 1: Clone the Repository
 
-Extract the ZIP, open the `cloudops` folder in VS Code, then open two integrated terminals.
+```bash
+git clone https://github.com/RajasekharReddy2006/cloudops-infrastructure-incident-management.git
+cd cloudops-infrastructure-incident-management
+```
 
-### 2. Start MongoDB
+### Step 2: Start MongoDB
 
-**Option A – Docker Desktop:** from the project root:
+You can use either MongoDB Atlas or a local MongoDB instance.
+
+**Option A – MongoDB Atlas**
+
+1. Create a MongoDB Atlas cluster.
+2. Create a database user.
+3. Add your current IP address to Network Access.
+4. Copy your MongoDB connection string.
+5. Keep the connection string private.
+
+**Option B – Docker Compose**
+
+From the project root:
 
 ```bash
 docker compose up -d mongodb
 ```
 
-**Option B – MongoDB Atlas:** create a database and copy its connection string. Add your current IP address to the Atlas Network Access allowlist and create a database user. Do not publish the connection string.
-
-### 3. Configure and start the backend
+### Step 3: Configure the Backend
 
 ```bash
 cd server
 npm install
 ```
 
-Copy `server/.env.example` to `server/.env` and set a unique secret:
+Create a `.env` file using `.env.example`.
+
+Configure:
 
 ```env
 PORT=5000
@@ -139,9 +191,20 @@ Start the backend:
 npm run dev
 ```
 
-Check `http://localhost:5000/api/health`. You should receive JSON with `status: "ok"`.
+Check the API:
 
-### 4. Configure and start the frontend
+http://localhost:5000/api/health
+
+Expected response:
+
+```json
+{
+  "status": "ok",
+  "application": "CloudOps API"
+}
+```
+
+### Step 4: Configure the Frontend
 
 Open a second terminal:
 
@@ -150,56 +213,59 @@ cd client
 npm install
 ```
 
-Copy `client/.env.example` to `client/.env`:
+Create `.env` using `.env.example`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-Start React/Vite:
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open:
 
-### 5. Create accounts and explore
+http://localhost:5173
 
-1. Select **Create account** and register the first account. In a fresh demo database, this account becomes Admin.
-2. Register a second account in a private/incognito browser or after signing out. It receives the Developer role.
-3. As Admin, create services such as `Payments API`, `Customer Web`, `Orders API` and `Primary Database`.
-4. Open **Monitoring & logs** and use the manual simulation controls. Set CPU or memory to 90 or above to generate a critical alert, or set status to Down.
-5. Open **Incidents**, report a payment outage, select Critical severity, link the Payments API and assign a team member. Change status to Investigating and then Resolved.
-6. Open **Deployments** and record a release such as `v1.2.0` in Staging or Production.
-7. Return to the dashboard and monitoring page to see updated counts, alerts and activity history.
+### Step 5: Explore the Application
 
-## REST API reference
+1. Register your first account. It receives the Admin role in a fresh database.
+2. Register another account to test the Developer role.
+3. Create infrastructure services.
+4. Open Monitoring & Logs and simulate CPU or memory usage above 90%.
+5. Create an incident and assign it to a team member.
+6. Change incident status from Open to Investigating and then Resolved.
+7. Record a deployment.
+8. Review alerts, dashboard statistics, and activity logs.
 
-All endpoints except health, registration and login require `Authorization: Bearer <JWT>`.
+## REST API Reference
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/health` | API health check |
 | POST | `/api/auth/register` | Register an account |
-| POST | `/api/auth/login` | Authenticate and receive JWT |
+| POST | `/api/auth/login` | Authenticate user |
 | GET | `/api/auth/me` | Get current user |
-| GET | `/api/users` | List team members for incident assignment |
-| GET | `/api/dashboard` | Dashboard statistics and recent activity |
+| GET | `/api/users` | List team members |
+| GET | `/api/dashboard` | Dashboard statistics |
 | GET / POST | `/api/services` | List or create services |
-| PATCH / DELETE | `/api/services/:id` | Update or delete service (delete is admin-only) |
-| PATCH | `/api/services/:id/metrics` | Manually update simulated metrics/status |
-| POST | `/api/metrics/refresh` | Refresh all simulated metrics |
+| PATCH / DELETE | `/api/services/:id` | Update or delete service |
+| PATCH | `/api/services/:id/metrics` | Update simulated metrics |
+| POST | `/api/metrics/refresh` | Refresh simulated metrics |
 | GET / POST | `/api/incidents` | List or create incidents |
-| PATCH | `/api/incidents/:id` | Update incident details/status/assignee |
+| PATCH | `/api/incidents/:id` | Update incident |
 | GET / POST | `/api/deployments` | List or record deployments |
-| GET | `/api/alerts` | List generated alerts |
-| PATCH | `/api/alerts/:id/acknowledge` | Acknowledge an alert |
-| GET | `/api/logs` | List/search activity logs |
+| GET | `/api/alerts` | List alerts |
+| PATCH | `/api/alerts/:id/acknowledge` | Acknowledge alert |
+| GET | `/api/logs` | Search activity logs |
+
+All endpoints except health, registration, and login require JWT authentication using the Authorization Bearer token.
 
 ## Testing
 
-Backend tests:
+### Backend Tests
 
 ```bash
 cd server
@@ -207,9 +273,9 @@ npm install
 npm test
 ```
 
-The current automated tests check the API health endpoint and JSON 404 handling without requiring a MongoDB connection. Follow `docs/TESTING.md` for the full manual workflow checklist. Do not claim all workflows are tested until you have run them locally.
+Current automated tests cover the API health endpoint and JSON 404 handling without requiring MongoDB.
 
-Frontend production build:
+### Frontend Production Build
 
 ```bash
 cd client
@@ -217,37 +283,85 @@ npm install
 npm run build
 ```
 
-## Deployment outline
+For the complete manual testing checklist, see [docs/TESTING.md](docs/TESTING.md).
 
-1. Create a MongoDB Atlas database and configure a restricted database user.
-2. Deploy the backend `server` directory to a Node-compatible host (for example Render or Railway). Set `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL` and `NODE_ENV=production` as host environment variables. Use `npm install` as the build/install command and `npm start` as the start command.
-3. Deploy the frontend `client` directory to a static frontend host (for example Vercel or Netlify). Set `VITE_API_URL` to the deployed backend URL plus `/api` and run `npm run build`; publish the `dist` directory.
-4. Set backend `CLIENT_URL` to the exact deployed frontend origin.
-5. Verify `/api/health`, login, service creation, incident updates and alert acknowledgement on the deployed site.
-6. Never commit `.env` files, credentials or real user data.
+> Do not claim comprehensive testing until the relevant tests and workflows have actually been executed.
 
-Deployment provider settings can change. Follow the provider's current documentation and verify the deployed URL before adding it to your submission email.
+## Deployment
 
-## Code0 AI development experience
+The application can be deployed using:
 
-The assessment asks for genuine Code0 usage. Use the VS Code Code0 extension during development and complete `docs/CODE0_WORKLOG_TEMPLATE.md` with your real prompts, suggestions, verification steps and outcomes. Do not invent AI-tool activity or claim that Code0 generated code you did not actually use or verify.
+- **Database:** MongoDB Atlas
+- **Backend:** Render or Railway
+- **Frontend:** Vercel or Netlify
 
-Suggested activities: architecture explanation, React component assistance, REST API review, debugging a reproduced issue, and test/refactor suggestions.
+General deployment steps:
 
-## Known limitations
+1. Configure MongoDB Atlas with a restricted database user.
+2. Deploy the backend and configure `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL`, and `NODE_ENV`.
+3. Deploy the frontend and configure `VITE_API_URL` with the deployed backend API URL.
+4. Configure the backend's allowed frontend origin.
+5. Verify API health, authentication, service creation, incident updates, and alert acknowledgement.
 
-- Monitoring values are simulated; no real cloud provider or server telemetry is connected.
-- The first-user-admin registration rule is convenient for a local assessment demo, not production account provisioning. Production should use a secure administrator invitation/bootstrap process.
-- The JWT is stored in browser localStorage for this assessment implementation. A production deployment should consider secure httpOnly cookies, CSRF protection and refresh-token rotation.
-- The dashboard's historical resource trend is illustrative; current service metrics are persisted, but a time-series history collection is not yet implemented.
-- The activity log is application-level history, not a complete tamper-proof audit system.
-- Automated tests currently cover basic API health and unknown-route behaviour; execute the manual checklist and add integration/browser tests before describing coverage as comprehensive.
-- Email notifications, pagination, real monitoring agents, cloud-provider integration and automated deployment execution are future enhancements.
+Never publish `.env` files, credentials, or real user data.
 
-## Screenshots and demo
+## Code0 AI Development Experience
 
-After running the application, add your own screenshots under `docs/screenshots/` and insert them here. Suggested screenshots: login, dashboard, services, incident workflow, monitoring alerts and deployment history. Add a short demo recording URL after creating and verifying it.
+This assessment project includes a Code0 development worklog template.
+
+The development process should document genuine AI-assisted activities, including:
+
+- Architecture explanation.
+- React component assistance.
+- REST API review.
+- Debugging reproduced issues.
+- Test and refactoring suggestions.
+
+See [docs/CODE0_WORKLOG_TEMPLATE.md](docs/CODE0_WORKLOG_TEMPLATE.md).
+
+Only record activities actually performed and code suggestions that were reviewed and verified.
+
+## Known Limitations
+
+- Infrastructure metrics are simulated rather than collected from real servers.
+- No AWS, Azure, GCP, or Prometheus integration is implemented.
+- Deployment records do not execute real deployments.
+- The first-user-admin rule is intended for a demonstration environment.
+- JWT tokens are stored in browser localStorage in this implementation.
+- Historical resource trends are illustrative, not backed by a time-series database.
+- Activity logs are application-level records, not a tamper-proof audit system.
+- Automated test coverage is currently limited.
+- Email notifications, real monitoring agents, cloud integrations, and automated deployment execution are future enhancements.
+
+## Screenshots & Demo
+
+Add genuine screenshots of your running application under:
+
+```text
+docs/screenshots/
+```
+
+Suggested screenshots:
+
+- Login and registration
+- Dashboard
+- Service management
+- Monitoring and alerts
+- Incident management
+- Deployment history
+
+Add a demo recording link here after recording and verifying it.
 
 ## Author
 
-Add your correct name and contact details before publishing the repository.
+**Naru Rajasekhar Reddy**
+
+B.Tech CSE (Data Science) – 2027 Batch  
+Sri Venkateswara College of Engineering & Technology (SVCET), Chittoor
+
+- GitHub: https://github.com/RajasekharReddy2006
+- LinkedIn: https://linkedin.com/in/naru-rajasekhar-reddy-061006327
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star.
